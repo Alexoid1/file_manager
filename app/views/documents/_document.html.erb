@@ -1,0 +1,13 @@
+<div id="<%= dom_id document %>" class="w-full sm:w-auto my-5 space-y-5">
+  <p class="my-5">
+    <strong class="block font-medium mb-1">Title:</strong>
+    <%= document.title %>
+  </p>
+
+  <% if document.file.attached? %>
+    <p class="my-5">
+      <strong class="block font-medium mb-1">File:</strong>
+      <%= link_to document.file.filename, rails_blob_path(document.file, disposition: "attachment"), class: "text-blue-600 hover:underline" %>
+    </p>
+  <% end %>
+</div>
